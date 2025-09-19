@@ -1,103 +1,116 @@
-import Image from "next/image";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/Button";
+import { FileText, Edit, Download, Settings } from "lucide-react";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const router = useRouter();
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="max-w-4xl mx-auto px-4 py-16">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">Eleventy Blog Creator</h1>
+          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            Create beautiful blog articles with a drag-and-drop editor and export them as a static
+            Eleventy blog ready for hosting.
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Features Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div className="bg-white rounded-lg p-6 shadow-md">
+            <div className="text-blue-600 mb-3">
+              <Edit size={32} />
+            </div>
+            <h3 className="font-semibold text-gray-900 mb-2">Drag & Drop Editor</h3>
+            <p className="text-gray-600 text-sm">
+              Build articles with components like titles, paragraphs, images, tables, and custom
+              HTML.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-lg p-6 shadow-md">
+            <div className="text-green-600 mb-3">
+              <FileText size={32} />
+            </div>
+            <h3 className="font-semibold text-gray-900 mb-2">Multiple Posts</h3>
+            <p className="text-gray-600 text-sm">
+              Create and manage multiple blog posts with tags, dates, and excerpts.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-lg p-6 shadow-md">
+            <div className="text-purple-600 mb-3">
+              <Download size={32} />
+            </div>
+            <h3 className="font-semibold text-gray-900 mb-2">Eleventy Export</h3>
+            <p className="text-gray-600 text-sm">
+              Export your blog as a complete Eleventy project with search functionality.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-lg p-6 shadow-md">
+            <div className="text-orange-600 mb-3">
+              <Settings size={32} />
+            </div>
+            <h3 className="font-semibold text-gray-900 mb-2">PHP Integration</h3>
+            <p className="text-gray-600 text-sm">
+              Add custom PHP header and footer files that will be included on every page.
+            </p>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="text-center">
+          <Button
+            onPress={() => router.push("/editor")}
+            size="lg"
+            className="inline-flex items-center gap-2 text-lg"
+          >
+            <Edit size={20} />
+            Start Creating Your Blog
+          </Button>
+        </div>
+
+        {/* How it Works */}
+        <div className="mt-16 bg-white rounded-lg p-8 shadow-md">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">How It Works</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-blue-100 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                <span className="text-blue-600 font-bold text-lg">1</span>
+              </div>
+              <h3 className="font-semibold mb-2">Create Articles</h3>
+              <p className="text-gray-600 text-sm">
+                Use the drag-and-drop editor to build your blog posts with various components.
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-green-100 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                <span className="text-green-600 font-bold text-lg">2</span>
+              </div>
+              <h3 className="font-semibold mb-2">Configure Settings</h3>
+              <p className="text-gray-600 text-sm">
+                Set your blog title, description, author, and add custom PHP includes.
+              </p>
+            </div>
+
+            <div className="text-center">
+              <div className="bg-purple-100 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
+                <span className="text-purple-600 font-bold text-lg">3</span>
+              </div>
+              <h3 className="font-semibold mb-2">Export & Deploy</h3>
+              <p className="text-gray-600 text-sm">
+                Download your complete Eleventy blog and deploy it to any static hosting service.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
